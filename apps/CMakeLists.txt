@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+set(allItems files player pdf photos editor calculator tasks screenshot clock calendar store downloads installer)
+get_filename_component(folder ${CMAKE_BINARY_DIR} NAME)
+string(REPLACE "build-" "" onlyKind ${folder})
+if(onlyKind STREQUAL "desktop" OR onlyKind STREQUAL "settings")
+    set(allItems "")
+elseif(onlyKind IN_LIST allItems)
+    set(allItems ${onlyKind})
+endif()
+foreach(a ${allItems})
+    add_subdirectory(${a})
+endforeach()
+
+# Default file associations, in a folder only our session adds so Plasma is unaffected
+set(opens "[Default Applications]\n")
+foreach(t x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml)
+    string(APPEND opens "${t}=org.mozilla.firefox.desktop\n")
+endforeach()
+foreach(a ${allItems})
+    file(STRINGS ${a}/${a}.desktop.in types REGEX "^MimeType=")
+    string(REGEX REPLACE "^MimeType=|\\\\" "" types "${types}")
+    list(REMOVE_ITEM types "")
+    foreach(t IN LISTS types)
+        string(APPEND opens "${t}=${PROJECT_ID}.${a}.desktop\n")
+    endforeach()
+endforeach()
+file(WRITE ${CMAKE_BINARY_DIR}/share/applications/kde-mimeapps.list "${opens}")
+install(FILES ${CMAKE_BINARY_DIR}/share/applications/kde-mimeapps.list DESTINATION ${KDE_INSTALL_DATADIR}/${PROJECT_ID}/applications)

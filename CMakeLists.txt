@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+cmake_minimum_required(VERSION 3.24)
+project(desktop VERSION 0.1.0 LANGUAGES C CXX)
+include(platform/cmake/Base.cmake)
+include(design/cmake/App.cmake)
+set(GREETER_HELPER ${KDE_INSTALL_FULL_LIBEXECDIR}/leven-greeter-apply)
+set(GREETER_SESSION ${KDE_INSTALL_FULL_LIBEXECDIR}/leven-greeter-session)
+
+enable_testing()
+add_subdirectory(platform)
+add_subdirectory(design)
+add_subdirectory(decoration)
+add_subdirectory(shell)
+add_subdirectory(lockscreen)
+add_subdirectory(greeter)
+add_subdirectory(authprompt)
+add_subdirectory(updates)
+add_subdirectory(session)
+add_subdirectory(settings)
+add_subdirectory(apps)
