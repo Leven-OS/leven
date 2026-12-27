@@ -30,15 +30,15 @@ int main(int c, char **a) { /* k code [modifier…] | k click x y */
 C
 gcc -w -I"$BUILD" -o "$D/k" "$D/k.c" "$BUILD/fake-input.c" -lwayland-client
 C=29 S=42 A=56; k() { "$D/k" "$@"; sleep 0.35; }
-s() { local a=$1; shift; input "$a" $((X+$1)) $((Y+42+$2)); sleep "${3:-0.35}"; }
+s() { local a=$1; shift; input "$a" $((X+$1)) $((Y+$2)); sleep "${3:-0.35}"; }
 ma() { [ "$(cat "$1")" = "$2" ]; }
 blankTab() { [ -z "$(ls -A "$1")" ]; }
 # Real program name, to tell it from other windows
 launchFiles() { HOME="$H" XDG_DATA_HOME="$D/data" XDG_CACHE_HOME="$D/cache" leven-files "$@" >>"$HOME/record/$NAME-settings.log" 2>&1 & sleep 2; read -r X Y W V < <(window files); }
 launchFiles "$H"
-# List rows: first center at 108, then every 40; sidebar 184
-r() { echo $((84+4+20+40*$1)); }
-s doubleClick 300 "$(r 0)" 0.6
+# The header is 100 high, list rows start at 140, sidebar places are 40 apart
+r() { echo $((161+42*$1)); }; place() { echo $((123+40*$1)); }
+s doubleClick 340 375 0.8
 screenshot s-list
 k 49 $C $S; input writeOut smlouvy; k 28
 over "new folder and naming in place" [ -d "$H/Dokumenty/smlouvy" ]
@@ -57,23 +57,23 @@ k 47 $C; sleep 0.4; k 15; k 28; sleep 0.4
 over "conflict: replace" ma "$H/Dokumenty/poznamky.txt" nový
 over "replaced file is in trash" ma "$TRASH/files/poznamky.txt" starý
 k 44 $C; sleep 0.3; over "undo replace" ma "$H/Dokumenty/poznamky.txt" starý
-s click 300 "$(r 0)"; "$D/k" click $((X+300)) $((Y+42+$(r 1))); sleep 0.3
+s click 300 "$(r 0)"; "$D/k" click $((X+300)) $((Y+$(r 1))); sleep 0.3
 screenshot s-selection
 k 111; over "trash: both folders disappeared" [ ! -e "$H/Dokumenty/archiv" -a ! -e "$H/Dokumenty/Faktury" ]
 over "trash: record per freedesktop" grep -q "^Path=$H/Dokumenty/Faktury$" "$TRASH/info/Faktury.trashinfo"
 k 44 $C; over "restore from trash" ma "$H/Dokumenty/Faktury/b" b
-s click 800 600; s click 300 "$(r 3)"; input stroke $((X+290)) $((Y+42+$(r 3))) $((X+300)) $((Y+42+$(r 0))); sleep 0.6
+s click 800 640; s click 300 "$(r 3)"; input stroke $((X+290)) $((Y+$(r 3))) $((X+300)) $((Y+$(r 0))); sleep 0.6
 over "dragging into folder moves" [ "$(ls "$H/Dokumenty/archiv" | wc -l)" = 1 ]
 k 44 $C; over "undo drag" blankTab "$H/Dokumenty/archiv"
 echo z > "$H/Dokumenty/000 zvenčí.txt"; sleep 0.5; s toRight 300 "$(r 3)"; screenshot s-menu; k 1
 k 111 $S; screenshot s-eraseAfter; k 1; over "Esc deletes nothing" [ -e "$H/Dokumenty/000 zvenčí.txt" ]
 k 111 $S; k 15; k 28; sleep 0.3; over "permanent delete" [ ! -e "$H/Dokumenty/000 zvenčí.txt" ]
 k 33 $C; input writeOut poznamky; sleep 0.7; screenshot s-searching; k 1
-s click 90 "$((48+8+2+38*5+16))" 0.5; s click $((W-108)) 24 1.2
-input dragHold $((X+W-30)) $((Y+42+400)) $((X+W-300)) $((Y+42+80)) & sleep 1.8; screenshot s-grid; wait $!; sleep 0.3
+s click 90 "$(place 5)" 0.5; s click $((W-350)) 72 1.2
+input dragHold $((X+860)) $((Y+640)) $((X+520)) $((Y+240)) & sleep 1.8; screenshot s-grid; wait $!; sleep 0.3
 apply dark false; screenshot s-grid-lightSet
-s click 90 "$((48+8+2+38*2+16))" 0.5; screenshot s-light
-s click 90 "$((48+8+2+38*7+16))" 0.5; screenshot s-trash
+s click 90 "$(place 2)" 0.5; screenshot s-light
+s click 90 "$(place 7)" 0.5; screenshot s-trash
 s toRight 300 "$(r 0)"; s click 340 "$(($(r 0)+24))" 0.6; screenshot s-restoring; k 28; sleep 0.4
 over "restore from trash next to a taken name" ma "$H/Dokumenty/poznamky (3).txt" nový
 over "restore did not overwrite the original" ma "$H/Dokumenty/poznamky.txt" starý

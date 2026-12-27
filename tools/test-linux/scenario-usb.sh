@@ -17,7 +17,7 @@ input click 1085 42; sleep 3; read -r NX NY _ < <(window); echo "window: $NX $NY
 over "Open mounts it" equals "$(called Mount)" 1
 over "and shows it in Files" bash -c "[ '$(detect 'String(workspace.activeWindow.caption)')' = 'PHOTOS 2026' ]"
 # The Pictures folder may be missing, the stick is one row lower with it
-sleep 5; n click 180 $((303 + ($([ -d "$HOME/Pictures" ] && echo 42 || echo 0)))); sleep 1.2; screenshot fl-ejected
+sleep 5; n click 180 $((378 + ($([ -d "$HOME/Pictures" ] && echo 40 || echo 0)))); sleep 1.2; screenshot fl-ejected
 over "eject from Files unmounts and powers it off" equals "$(called Unmount) $(called PowerOff)" "1 1"
 over "says it can be removed" said "PHOTOS 2026 můžete vytáhnout"
 over "Files leaves the folder" bash -c "[ '$(detect 'String(workspace.activeWindow.caption)')' != 'PHOTOS 2026' ]"
