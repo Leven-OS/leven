@@ -1,5 +1,7 @@
 # Task manager with real input: list, search, end, system protection, performance
 D=$(mktemp -d); L="$D/log"; : > "$L"
+export DBUS_SYSTEM_BUS_ADDRESS=$(bus "$(dirname "$SCENARIO")/../../platform/tests/standIns-serviceSet/bus.conf")
+"$(find "$BUILD" -name standIns -type f -perm -u+x | head -1)" PowerProfiles > "$D/standIns" 2>&1 &
 export QT_LOGGING_RULES="leven.tasks.debug=true" QT_MESSAGE_PATTERN="%{message}"
 A=zu-$$ B=zz-$$ C=zs-$$
 mkdir -p "$D/bin" "$XDG_DATA_HOME/applications"
@@ -103,6 +105,8 @@ o k enter wait 300; over "Details opens on selected row" waiting "^details open"
 o k esc wait 300; over "Escape closes Details" waiting "^details closed"
 o k esc wait 300
 o ctrl 2 wait 3000; screenshot u-performance
+o click $((X+W-130)) $((Y+48+106)) wait 800; screenshot u-profile
+o k down k down k down k enter wait 1200; over "power mode can be switched" grep -q "Set ActiveProfile = performance" "$D/standIns"
 o click $((X+W-110)) $((Y+48+296)) wait 400; over "Show individual cores expands core bars" waiting "^cores shown"; screenshot u-cores
 detect "workspace.activeWindow.minimized=true" >/dev/null; sleep 1.5; n=$(count "^measurement"); sleep 3.2
 over "minimized window reads nothing" equals "$(count "^measurement")" "$n"
