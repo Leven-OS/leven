@@ -68,6 +68,10 @@ over "app list was measured" waiting "^measurement 3 line_count" 40
 o click $((X+500)) $((Y+48+300)) wait 200; screenshot u-apps
 
 search "zkouska uloh"; over "search without diacritics finds and selects the app" waiting "^selection Zkouška úloh a:trial-a"
+o k enter wait 300; over "Enter opens app details" waiting "^details open"; screenshot u-details
+o click $((X+W-190)) $((Y+H-62)) wait 600; over "Show processes of this app filters Processes" waiting "^filterApp trial-a"; screenshot u-app-processes
+o click $((X+W-64)) $((Y+48+22)) wait 500; over "Show all clears app filter" waiting "^filterApp clear"
+o ctrl 1 wait 800; search "zkouska uloh"
 o k erase wait 400; over "Delete asks first" waiting "^dialog Ukončit „Zkouška úloh“"
 screenshot u-confirm
 o k enter wait 300; over "Cancel is first, Enter ends nothing" kill -0 $pa
@@ -89,14 +93,17 @@ o k esc ctrl 3 wait 1800; screenshot u-processes
 search "kwin_wayland"; over "system component can be selected" waiting "^selection kwin_wayland"
 n=$(count "^dialog"); o k erase wait 500; over "but cannot be ended" equals "$(count "^dialog")" "$n"
 o k esc; search "leven-tasks"; o k erase wait 500; over "does not end itself" equals "$(count "^dialog")" "$n"
-# tree: button left of the end button
+# tree: right segment of List/Tree switch left of the end button
 o k esc click $((X+W-117)) $((Y+24)) wait 700; over "tree shows who started whom" grep -q "^tree=true" "$XDG_STATE_HOME/$ID.tasks/options.ini"; screenshot u-tree
-o click $((X+W-117)) $((Y+24))
+o click $((X+W-200)) $((Y+24))
 
-# Mouse selection: the filtered list has one row, ourselves
-o ctrl 1 wait 1500 ctrl f writeOut "spravce" wait 700; n=$(count "^selection Správce úloh"); o click $((X+500)) $((Y+48+104)) wait 500; over "click selects row" test "$(count "^selection Správce úloh")" -gt "$n"; screenshot u-click
+# Mouse selection: the filtered list has one row, ourselves (status card is hidden when calm)
+o ctrl 1 wait 1500 ctrl f writeOut "spravce" wait 700; n=$(count "^selection Správce úloh"); o click $((X+500)) $((Y+48+57)) wait 500; over "click selects row" test "$(count "^selection Správce úloh")" -gt "$n"; screenshot u-click
+o k enter wait 300; over "Details opens on selected row" waiting "^details open"
+o k esc wait 300; over "Escape closes Details" waiting "^details closed"
 o k esc wait 300
-o ctrl 2 wait 3000 click $((X+500)) $((Y+48+400)); screenshot u-performance
+o ctrl 2 wait 3000; screenshot u-performance
+o click $((X+W-110)) $((Y+48+296)) wait 400; over "Show individual cores expands core bars" waiting "^cores shown"; screenshot u-cores
 detect "workspace.activeWindow.minimized=true" >/dev/null; sleep 1.5; n=$(count "^measurement"); sleep 3.2
 over "minimized window reads nothing" equals "$(count "^measurement")" "$n"
 detect "workspace.stackingOrder.filter(w=>String(w.resourceClass).includes('tasks')).forEach(w=>{w.minimized=false;workspace.activeWindow=w})" >/dev/null; sleep 2
@@ -106,7 +113,7 @@ apply dark false; o ctrl 1 wait 2000; screenshot u-light-apps
 o ctrl 2 wait 2500; screenshot u-light-performance
 detect "workspace.activeWindow.frameGeometry={x:100,y:100,width:640,height:462}" >/dev/null; o ctrl 3 wait 1800; screenshot u-smallest
 over "manager runs the whole time" kill -0 $u
-noErrors() { grep -vE '^(measurement|selection|dialog|terminate|terminated|notResponding|by_force|spi)|tesser' "$L" >"$FOLDER/tasks-errors.txt"; [ ! -s "$FOLDER/tasks-errors.txt" ]; }
+noErrors() { grep -vE '^(measurement|selection|dialog|terminate|terminated|notResponding|by_force|spi|details|filterApp|cores)|tesser' "$L" >"$FOLDER/tasks-errors.txt"; [ ! -s "$FOLDER/tasks-errors.txt" ]; }
 over "no QML errors" noErrors
 kill $u; wait $u 2>/dev/null
 kill -9 $pa $pb $pc 2>/dev/null; rm -rf "$D"
