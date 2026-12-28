@@ -15,6 +15,9 @@ n click 900 173
 over "speed is sent as a number between -1 and 1" grep -qE "event2 Set pointerAcceleration = 0\.[0-9]" "$Z1"
 over "mouse settings do not touch the touchpad" bash -c "! grep -q 'event3 Set' $Z1"
 screenshot np-mouse2
+input motion 1100 600; input wheelTurn 1100 600 8; sleep 1; screenshot np-mouse-end
+input click 1200 370; sleep 0.8
+over "scrolling speed reaches the mouse" grep -qE "event2 Set scrollFactor = 1\.[0-9]" "$Z1"
 settingsCmd power; sleep 1.2; screenshot np-power
 n click 1084 317; sleep 0.5; screenshot np-selection
 n click 400 555
