@@ -12,6 +12,13 @@ over "scrolling changes no value" bash -c "! grep -q scrollFactor $Z1"
 input click $((NX+W/2+100)) $((NY+H-60)); sleep 1; screenshot mm-more
 n click 1117 174; screenshot mm-changed
 over "a rare switch reaches the mouse" grep -q "event2 Set middleEmulation = true" "$Z1"
-n click 401 ${RESTORE:-592}; sleep 0.8; screenshot mm-restored
-if [ "$H" -ge 800 ]; then over "restore turns the rare switch off again" grep -q "event2 Set middleEmulation = false" "$Z1"; fi
+if [ "$H" -ge 800 ]; then
+  n click 1117 294; sleep 0.5
+  over "turning off middle-click paste writes kwinrc" grep -q "EnablePrimarySelection=false" "$XDG_CONFIG_HOME/kwinrc"
+fi
+n click 401 ${RESTORE:-652}; sleep 0.8; screenshot mm-restored
+if [ "$H" -ge 800 ]; then
+  over "restore turns the rare switch off again" grep -q "event2 Set middleEmulation = false" "$Z1"
+  over "restore turns middle-click paste on again" grep -q "EnablePrimarySelection=true" "$XDG_CONFIG_HOME/kwinrc"
+fi
 over "no errors in log" bash -c "! grep -qE 'TypeError|ReferenceError|is not a|Unable to assign' $HOME/record/$NAME-settings.log"
