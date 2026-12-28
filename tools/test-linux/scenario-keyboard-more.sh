@@ -6,6 +6,7 @@ down; screenshot km-end
 input click $((NX+W/2+100)) $((NY+H-${ROW:-60})); sleep 1; screenshot km-more
 n click 1117 ${REPEAT:-173}; sleep 0.8; screenshot km-changed
 over "turning repeating off is saved" grep -q "KeyRepeat.*=nothing" "$XDG_CONFIG_HOME/kcminputrc"
-n click 401 ${RESTORE:-652}; sleep 0.8; screenshot km-restored
+down; sleep 0.5
+n click 401 ${RESTORE:-530}; sleep 0.8; screenshot km-restored
 if [ "$H" -ge 680 ]; then over "restore turns repeating on again" grep -q "KeyRepeat.*=repeat" "$XDG_CONFIG_HOME/kcminputrc"; fi
 over "no errors in log" bash -c "! grep -qE 'TypeError|ReferenceError|is not a|Unable to assign' $HOME/record/$NAME-settings.log"
