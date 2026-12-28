@@ -57,7 +57,7 @@ for (const file of fs.readdirSync(qmlDir).filter(f => f.endsWith('.qml') && f !=
     const full = path.join(qmlDir, file);
     const content = fs.readFileSync(full, 'utf8');
     // Skip non-page helper dialogs/wizards and connection sub-forms
-    if (/^(Main|FirstRun|Intro|OverviewPage|NetworkDetails|ProxySettings|SettingsPage|AppVolumes|MicrophoneLevel|SoundSettings|Preview|ScaleOptions|TimeRange|NotificationRules|PermissionList|SinglePermissions|MessageToHelper)\.qml$/.test(file))
+    if (/^(Main|FirstRun|Intro|OverviewPage|NetworkDetails|ProxySettings|SettingsPage|KdeLinks|AppVolumes|MicrophoneLevel|SoundSettings|Preview|ScaleOptions|TimeRange|NotificationRules|PermissionList|SinglePermissions|MessageToHelper)\.qml$/.test(file))
         continue;
     for (const m of content.matchAll(/\b([A-Z][A-Za-z0-9_]*)\s*\{([^}]*?\blabel:\s*qsTr\(\s*("(?:[^"\\]|\\.)*")\s*\))/gs)) {
         const comp = m[1];
