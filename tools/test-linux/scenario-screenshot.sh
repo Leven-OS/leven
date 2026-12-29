@@ -2,7 +2,7 @@
 PART=${PART:-1}
 # Images and trash only in the test's temporary folder (same disk as trash)
 O="$XDG_DATA_HOME/Pictures"; mkdir -p "$O"; echo "XDG_PICTURES_DIR=\"$O\"" >> "$XDG_CONFIG_HOME/user-dirs.dirs"
-S="$O/Snímky screens"
+S="$O/Snímky obrazovky"
 D=$(mktemp -d); L=$D/screenshot.log; : > "$L"
 export QT_LOGGING_RULES="kwin_scripting*=true;js*=true;qt.qpa.wayland*=false"
 for j in flush smlouva recept photos; do echo "$j" > "$AREA/$j.txt"; done
@@ -88,7 +88,7 @@ click $(k ${UNDO_X:-556} 594); sleep 0.8
 over "Vrátit vrátí soubor z koše" test -s "$F"
 click $(k ${SAVE_X:--110} $TOOLS_Y); sleep 2.5; screenshot screenshot-saveOption-jako
 input writeOut kopie; input key_cap enter; sleep 1.5
-over "Uložit jako vytvořilo druhý soubor" waiting test -s "$S/duplicate.png"
+over "Uložit jako vytvořilo druhý soubor" waiting test -s "$S/kopie.png"
 spot
 detect "(workspace.activeWindow.closeWindow(), 'ok')" >/dev/null
 over "zavřením okna program skončí" finished

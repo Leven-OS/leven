@@ -4,7 +4,7 @@ export DISKS_FAKE=$(mktemp -d) DBUS_SYSTEM_BUS_ADDRESS=$(bus "$SERVICES/bus.conf
 "$STAND_INS" UDisks2 > "$Z1" 2>&1 & sleep 1
 disk() { busctl --address="$DBUS_SYSTEM_BUS_ADDRESS" call org.freedesktop.UDisks2 / org.levenos.Drives "$@" >/dev/null; }
 # What Files said; shell messages are only detected by the visible popup
-shown() { equals "$(detect 'workspace.stackingOrder.filter(w=>!w.minimizable&&w.frameGeometry.width===368&&w.frameGeometry.height===160).length')" "$1"; }
+shown() { equals "$(detect 'workspace.stackingOrder.filter(w=>!w.minimizable&&w.frameGeometry.width===368&&w.frameGeometry.height===200).length')" "$1"; }
 Z2=$(mktemp); stdbuf -oL dbus-monitor --session "interface='org.freedesktop.Notifications',member='Notify'" > "$Z2" 2>/dev/null &
 said() { grep -qF "$1" "$Z2"; }
 called() { grep -c "$1(a{sv})" "$Z1"; }

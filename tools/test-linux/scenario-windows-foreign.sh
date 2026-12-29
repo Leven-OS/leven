@@ -11,4 +11,4 @@ screenshot o-atOnce
 hotkey "Window Quick Tile Left"; l=$(window files); kill -9 $shell; again; for i in 1 2 3 4; do p=$(window files); [ "$p" = "$l" ] && break; done; echo "crash: $l -> $p, active $(window)"; over "stays snapped after a shell crash" equals "$p" "$l"
 hotkey "Window Maximize"; over "maximizes with gaps after a shell crash" equals "$(window)" "$WHOLE"
 for i in 1 2 3 4 5; do "$Q" org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Window Maximize"; sleep 0.12; "$Q" org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Window Quick Tile Right"; sleep 0.12; done; sleep 1
-over "quick alternation ends correctly" equals "$(window)" "964 8 948 1004"
+input key_cap esc; sleep 0.8; over "quick alternation ends correctly" equals "$(window)" "964 8 948 1004"

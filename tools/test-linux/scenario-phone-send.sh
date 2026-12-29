@@ -6,7 +6,7 @@ phone pair "$(service code 'd["text"]')" >/dev/null; echo "smlouva o nájmu" > "
 leven-files "$S" >>"$HOME/record/$NAME-settings.log" 2>&1 & sleep 3; read -r NX NY _ < <(window); echo "window $(window)"
 phone listen 7 >/dev/null & sleep 0.7
 input toRight $((NX+300)) $((NY+${LINE:-150})); sleep 0.6; screenshot tp-menu
-n click ${SEND:-380 208}; sleep 2.5; screenshot tp-sent; wait $!
+n click 342 282; sleep 0.8; n click 350 ${SEND:-168}; sleep 2.5; screenshot tp-sent; wait $!
 over "file from Files arrives at the phone" cmp "$S/smlouva.txt" "$T/received/smlouva.txt"
 apply clipboardHistory true; printf 'Sraz v 18:00 u nádraží' | timeout 3 wl-copy; sleep 0.6
 "$Q" "$ID.Shell" /Shell "$ID.Shell.toggleClipboard"; sleep 1; input motion ${OVER_TEXT:-1700 200}; sleep 0.5; screenshot tp-clipboard

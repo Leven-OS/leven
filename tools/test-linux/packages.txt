@@ -32,6 +32,9 @@ grep
 grub-common
 grub-efi-amd64-bin
 grub-pc-bin
+gvfs
+gvfs-backends
+gvfs-fuse
 gwenview
 gzip
 hostname
@@ -54,6 +57,7 @@ libkf6calendarcore-dev
 libkf6config-dev
 libkf6coreaddons-dev
 libkf6globalaccel-dev
+libkf6holidays-dev
 libkf6i18n-dev
 libkf6iconthemes-dev
 libkf6kio-dev
@@ -63,6 +67,7 @@ liblayershellqtinterface-dev
 libmpv-dev
 libpam-kwallet5
 libpam0g-dev
+libtss2-dev
 libplasma-dev
 libpolkit-qt6-1-dev
 libpoppler-qt6-dev
@@ -104,6 +109,8 @@ qt6-svg-dev
 qt6-tools-dev
 rust-coreutils
 rustc
+samba
+smbclient
 tar
 ubuntu-minimal
 ubuntu-wsl
