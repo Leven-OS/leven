@@ -28,10 +28,44 @@ over "a rectangle on the second screen selects, Delete moves to trash" test ! -f
 # The early screenshot must already show the icon at its new place
 input stroke $x0 $(row 2) 900 500; sleep 0.05; screenshot td-landed-early; sleep 1
 over "an icon moves on the first screen" equals "$(column second.txt)" 8
+input stroke 900 500 $(second 900) 500; sleep 1
+over "a file goes to the second screen" equals "$(on second.txt)" Virtual-1
+input stroke $(second 900) 500 900 500; sleep 1
+over "and back to the first one" equals "$(on second.txt)" main
 
 input toRight $(second 1000) 300; sleep 1
 for _ in 1 2 3 4; do input key_cap down; done; input key_cap enter; sleep 1.5; screenshot td-widget
 over "a widget added on the second screen stays there" equals "$(saved_area "d['widgets'][0].get('screen')")" Virtual-1
+
+# The clock is three columns wide at the right edge; grab it by its middle
+widget() { saved_area "d['widgets'][0].get('$1','main')"; }
+right=$(( (W-24)/104 - 3 ))
+input stroke $(second $((16+104*right+150))) 80 400 300; sleep 1.5; screenshot td-widget-first
+over "a widget drags to the first screen" equals "$(widget screen)" main
+over "and lands under the pointer" equals "$(widget line)" 2
+input stroke 400 300 $(second 500) 400; sleep 1.5; screenshot td-widget-back
+over "and back to the second one" equals "$(widget screen)" Virtual-1
+
+# The Shelf opens while a file is held over its icon, then takes the drop
+empty_shelf() { kill $shell; wait $shell 2>/dev/null; rm -f "$XDG_DATA_HOME/$ID/stash.json"; again; }
+held() { empty_shelf; input strokeHold $1 $2 $(($3+W-180)) $((H-32)) $(($3+W-220)) $4; sleep 1.5; screenshot $5; }
+held $x0 $(row 0) 0 180 td-held-desk
+over "a desktop folder held over the Shelf icon drops into it" shelf /Folder
+invoke closeUp; sleep 0.5
+held $x0 $(row 0) 0 40 td-held-bar
+over "a drop on the top bar of the Shelf is kept too" shelf /Folder
+invoke closeUp; sleep 0.5
+held $x0 $(row 0) $W 180 td-held-second
+over "on the second screen the Shelf opens there and takes it" shelf /Folder
+invoke closeUp; sleep 0.5
+mkdir -p "$HOME/.cache/zkousky/$NAME-files"; printf 'files' > "$HOME/.cache/zkousky/$NAME-files/fromfiles.txt"
+leven-files "$HOME/.cache/zkousky/$NAME-files" >/dev/null 2>&1 & sleep 4; read -r FX FY _ _ < <(window)
+held $((FX+303)) $((FY+160)) 0 180 td-held-files
+over "a file from Files held over the Shelf icon drops into it" shelf fromfiles.txt
+invoke closeUp; sleep 0.5
+held $((FX+303)) $((FY+160)) $W 180 td-held-files-second
+over "and on the second screen too" shelf fromfiles.txt
+invoke closeUp; closeHere -f leven-files; rm -rf "$HOME/.cache/zkousky/$NAME-files"; empty_shelf
 
 input stroke $x0 $(row 0) $((W-180)) $((H-32)); sleep 1.5
 over "a desktop folder dropped on the Shelf icon is kept" shelf /Folder
