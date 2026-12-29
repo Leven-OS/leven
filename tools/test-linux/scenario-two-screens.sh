@@ -9,7 +9,7 @@ input click 1950 1050; sleep 0.8
 input click 28 1050; sleep 1.2; over "and on the first one again on the first" equals "$(menuOn)" Virtual-0
 input click 28 1050; sleep 0.8
 openSettings; n click 90 322; sleep 0.5; screenshot do-twoDigits
-n click 1118 583; sleep 1.5; screenshot do-question
+n click 861 322; n click 1116 608; sleep 1.5; screenshot do-question
 over "the second screen turned off" equals "$(turnedOff)" 1
 over "one panel is left" equals "$(panelu)" "0,1020"
 sleep 16

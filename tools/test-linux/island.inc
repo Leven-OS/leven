@@ -1,6 +1,6 @@
 # Shared by the island tests
 # Number of islands visible
-islandWindows() { detect 'workspace.stackingOrder.filter(w=>!w.minimizable&&w.frameGeometry.width===368&&w.frameGeometry.height===160).length'; }
+islandWindows() { detect 'workspace.stackingOrder.filter(w=>!w.minimizable&&w.frameGeometry.width===368&&w.frameGeometry.height===200).length'; }
 # send app icon headline text [key button]…  The sender keeps running, or notifications with buttons are withdrawn. The pressed one is in $V.
 V=$(mktemp)
 send() { python3 - "$@" >>"$V" 2>&1 <<'P' &

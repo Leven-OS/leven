@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
-const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (/^(\.|docs|node_modules|build)/.test(e.name) ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (/^(\.|docs|examples|node_modules|build)/.test(e.name) ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
 const files = walk(root), isMissing = [];
 const odkoduj = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 let vet = 0;

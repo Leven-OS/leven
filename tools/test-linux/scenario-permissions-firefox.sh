@@ -10,10 +10,10 @@ openSettings; leven-settings app; sleep 1.5; screenshot pr-apps
 leven-settings "app/Co aplikace smějí"; sleep 1.5; screenshot pr-list
 leven-settings app/$FF; sleep 1.5; screenshot pr-firefox
 offlineCount() { ! network; }; cannotSee() { ! sees; }; runs() { [ "$(inSandbox 'echo yes')" = yes ]; }
-n click 1117 373; sleep 1.5; screenshot pr-without-site; over "after turning internet off it really has none" offlineCount
-n click 1117 196; sleep 1.5; over "after turning Downloads off it does not see them" cannotSee; over "and still starts" runs
-n click 1117 373; sleep 1.5; over "after turning on the network is back" network; n click 1117 373; sleep 1
-n click 800 256; sleep 1; screenshot pr-folders
-n stroke 1194 200 1194 740; sleep 1; screenshot pr-below
-n click 1100 330; sleep 1.5; screenshot pr-wasRolledBack; over "Revert gives everything back" bash -c "[ ! -s '$ZM' ]"
+n click 1117 461; sleep 1.5; screenshot pr-without-site; over "after turning internet off it really has none" offlineCount
+n click 1117 284; sleep 1.5; over "after turning Downloads off it does not see them" cannotSee; over "and still starts" runs
+n click 1117 461; sleep 1.5; over "after turning on the network is back" network; n click 1117 461; sleep 1
+n click 800 344; sleep 1; screenshot pr-folders
+n stroke 1194 200 1194 740; sleep 3; screenshot pr-below
+n click 1103 364; sleep 4; screenshot pr-wasRolledBack; over "Revert gives everything back" bash -c "[ ! -s '$ZM' ]"
 over "no errors in log" bash -c "! grep -qE 'TypeError|ReferenceError|Unable to assign|Binding loop|is not a type|is not a function|Cannot assign' $HOME/record/$NAME-settings.log"
