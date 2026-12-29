@@ -16,7 +16,6 @@ apps/downloads store/downloads
 store store/bazaar
 apps/installer installer
 updates os/updates
-debian os/debian
 tools/image os/image
 tools/packages os/packages
 apps/files files
