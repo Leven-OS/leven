@@ -16,7 +16,7 @@ if [ "$H" -ge 800 ]; then
   n click 1117 294; sleep 0.5
   over "turning off middle-click paste writes kwinrc" grep -q "EnablePrimarySelection=false" "$XDG_CONFIG_HOME/kwinrc"
 fi
-n click 401 ${RESTORE:-652}; sleep 0.8; screenshot mm-restored
+down; input click $((NX+401)) $((NY+H-${RESTORE:-50})); sleep 0.8; screenshot mm-restored
 if [ "$H" -ge 800 ]; then
   over "restore turns the rare switch off again" grep -q "event2 Set middleEmulation = false" "$Z1"
   over "restore turns middle-click paste on again" grep -q "EnablePrimarySelection=true" "$XDG_CONFIG_HOME/kwinrc"
