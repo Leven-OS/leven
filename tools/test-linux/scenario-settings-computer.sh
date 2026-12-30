@@ -34,10 +34,10 @@ shown() { equals "$(detect 'workspace.stackingOrder.filter(w=>!w.minimizable&&w.
 over "povolená aplikace oznámení ukáže" shown 1
 closeHere -f "leven-settings mouse"; sleep 0.5
 leven-settings notification >>"$HOME/record/$NAME-settings.log" 2>&1 & sleep 3; input motion 300 1000
-sleep 5; n click 1117 435; sleep 1; screenshot np-muted
+sleep 5; n click 1117 498; sleep 1; screenshot np-muted
 send "Tohle nemá být vidět"
 over "umlčená aplikace už nic neukáže" shown 0
-n click 1117 435; sleep 1; input motion 300 1000
+n click 1117 498; sleep 1; input motion 300 1000
 over "po povolení se nevynoří stará oznámení" shown 0
 send "Zase vidět"; screenshot np-zase
 over "po povolení v Nastavení se oznámení zase ukáže" shown 1

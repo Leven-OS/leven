@@ -1,4 +1,4 @@
-# Connect to home server Zima Connect by code; server and tablet are faked
+# Connect to home server Leven Connect by code; server and tablet are faked
 S=$XDG_DATA_HOME/Stažené; mkdir -p "$S"; printf 'XDG_DOWNLOAD_DIR="%s"\n' "$S" >> "$XDG_CONFIG_HOME/user-dirs.dirs"
 "$BUILD/phone" "$XDG_DATA_HOME/server" server 60 > "$XDG_DATA_HOME/codes.txt" 2>/dev/null & W=$!
 status() { busctl --user --json=short call "$ID.Devices" /Devices "$ID.Devices" status | python3 -c 'import json,sys; d=json.loads(json.load(sys.stdin)["data"][0]); print(eval(sys.argv[1]))' "$1"; }
