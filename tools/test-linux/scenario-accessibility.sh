@@ -22,9 +22,9 @@ apply dark true; sleep 0.6; n click 1118 354; sleep 0.6; n relocate 800 20; slee
 for i in 1 2 3; do input key_cap tab; done; sleep 0.4; screenshot us-focus-keyboard; n click 900 64; sleep 0.4; screenshot us-focus-mouse
 over "focus frame shows with keyboard" different "$(fingerprint us-focus-keyboard 1200:800:$NX:$NY)" "$(fingerprint us-focus-mouse 1200:800:$NX:$NY)"
 over "no frame after mouse click" equals "$(fingerprint us-focus-mouse 1200:800:$NX:$NY)" "$(fingerprint us-noContrast 1200:800:$NX:$NY)"
-n click 1118 879
+n click 1118 771
 over "shake to find pointer can be turned off" isLoaded shakecursor false
-n click 1097 819; sleep 0.5; screenshot us-sizes; n click 440 475; sleep 1
+n click 1097 711; sleep 0.5; screenshot us-sizes; n click 440 475; sleep 1
 over "pointer size is saved" equals "$(cti kcminputrc Mouse cursorSize)" 72
 input relocate 200 300; sleep 0.5; timeout 20 spectacle -b -n -f -p -o "$FOLDER/us-indicator.png" 2>/dev/null
 n click 964 234; n click 964 234; sleep 0.8; screenshot us-magnifier
