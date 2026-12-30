@@ -1,7 +1,7 @@
 # Preinstalled, terminal-installed and our own apps show in the Store and in Settings; a made-up package database
 export PATH="$XDG_DATA_HOME/bin:$PATH" DPKG_ADMINDIR="$XDG_DATA_HOME/dpkg"
 extra="$XDG_DATA_HOME/pkg/share"; mkdir -p "$extra/applications" "$DPKG_ADMINDIR/info" "$DPKG_ADMINDIR/updates" "$XDG_DATA_HOME/bin"
-printf '[Desktop Entry]\nType=Application\nName=Terminal Notes\nName[cs]=Zápisník z terminálu\nExec=true\nIcon=accessories-text-editor\n' >"$extra/applications/terminal-notes.desktop"
+printf '[Desktop Entry]\nType=Application\nName=Terminal Notes\nName[cs]=Zápisník z terminálu\nExec=touch %s\nIcon=accessories-text-editor\n' "$XDG_DATA_HOME/opened-notes" >"$extra/applications/terminal-notes.desktop"
 export XDG_DATA_DIRS="$extra:$XDG_DATA_DIRS"; kbuildsycoca6 2>/dev/null
 pkg() { local name=$1 priority=$2 file=$3
   printf 'Package: %s\nStatus: install ok installed\nPriority: %s\nArchitecture: all\nVersion: 1.2\nInstalled-Size: 2048\nDescription: trial\n\n' "$name" "$priority" >>"$DPKG_ADMINDIR/status"
@@ -34,6 +34,9 @@ leven-store >"$HOME/record/$NAME-settings.log" 2>&1 & sleep 5; read -r X Y W V <
 echo "window: $X $Y $W $V"; input click $((X+100)) $((Y+438)); sleep 2; screenshot ia-store
 asked="$XDG_DATA_HOME/asked"
 over "the Store asked for nothing by itself" [ ! -e "$asked" ]
+input click $((X+100)) $((Y+62)); input writeOut zapisnik; sleep 2; screenshot ia-search
+input click $((X+W-92)) $((Y+166)); sleep 3
+over "search finds an installed app without accents and opens it" [ -e "$XDG_DATA_HOME/opened-notes" ]
 # Questions open in the middle of the Store window
 answer() { read -r x y w v < <(window); input click $((x+w/2+$1)) $((y+v/2+75)); }
 leven-store remove:apt:terminal-notes; sleep 3; screenshot ia-remove

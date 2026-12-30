@@ -24,7 +24,17 @@ int main(int n, char **a) {
     if (!v) return fprintf(stderr, "vstup: KWin did not allow input\n"), 1;
     org_kde_kwin_fake_input_authenticate(v, "trial", "automated test");
     if (!strcmp(a[1], "hold")) { done(); sleep(atoi(a[2])); return 0; }
-    if (n == 6) {
+    if (n == 8) { // strokeHold x1 y1 overX overY x2 y2: rests over the middle point, then drops
+        int c[6]; for (int i = 0; i < 6; ++i) c[i] = atoi(a[2 + i]);
+        org_kde_kwin_fake_input_pointer_motion_absolute(v, wl_fixed_from_int(c[0]), wl_fixed_from_int(c[1])); done();
+        org_kde_kwin_fake_input_button(v, BTN_LEFT, 1); done();
+        for (int part = 0; part < 2; ++part) {
+            const int *f = c + 2 * part, *t = f + 2;
+            for (int i = 1; i <= 20; ++i) { org_kde_kwin_fake_input_pointer_motion_absolute(v, wl_fixed_from_int(f[0] + (t[0] - f[0]) * i / 20), wl_fixed_from_int(f[1] + (t[1] - f[1]) * i / 20)); done(); }
+            for (int i = 0; i < 30; ++i) { org_kde_kwin_fake_input_pointer_motion_absolute(v, wl_fixed_from_int(t[0] + i % 3), wl_fixed_from_int(t[1])); done(); }
+        }
+        org_kde_kwin_fake_input_button(v, BTN_LEFT, 0); done();
+    } else if (n == 6) {
         int x1 = atoi(a[2]), y1 = atoi(a[3]), x2 = atoi(a[4]), y2 = atoi(a[5]);
         org_kde_kwin_fake_input_pointer_motion_absolute(v, wl_fixed_from_int(x1), wl_fixed_from_int(y1)); done();
         org_kde_kwin_fake_input_button(v, BTN_LEFT, 1); done();

@@ -34,7 +34,7 @@ phone pair "$CODE" >/dev/null; ok $? "phone connects"
 sleep 0.5
 [ "$(json status 'd["devices"][0]["name"]')" = "Phone Jana" ]; ok $? "phone je v seznamu"
 grep -q 'is_attached.*Phone Jana' "$D/signalList.txt"; ok $? "desktop learns about it"
-[ "$("$B/leven-phone-protection" "$B/leven-devices" | tr ' ' '\n' | sort -n | xargs)" = "$(json status '" ".join(map(str,d["ports"]))')" ]; ok $? "protection helper finds exactly its ports"
+[ "$("$B/leven-phone-protection" "$B/leven-devices" | tr ' ' '\n' | sed 's,/tcp,,' | sort -nu | xargs)" = "$(json status '" ".join(map(str,d["ports"]))')" ]; ok $? "protection helper finds exactly its ports"
 [ -z "$("$B/leven-phone-protection" /usr/bin/python3)" ]; ok $? "and opens nothing for another program"
 "$B/leven-devices" 2>&1 | grep -q "already running"; ok $? "second copy does not start"
 kill -0 $P; ok $? "service stays with a connected phone"
