@@ -23,7 +23,7 @@ sleep 4; over "the numbers go away" equals "$(detect 'workspace.stackingOrder.fi
 # The orientation row is reached from the bottom, whatever the window height
 bottom() { at; input wheelTurn $((X+W/2)) $((Y+V/2)) 30; sleep 1; }
 bottom; screenshot mo-bottom
-at; input click $((X+S+1078)) $((Y+V-411)); sleep 1; screenshot mo-orientation
+at; input click $((X+S+1078)) $((Y+V-471)); sleep 1; screenshot mo-orientation
 # Lists open in the middle of the window
 choose() { at; input click $((X+W/2-189)) $((Y+V/2+$1)); sleep 2; }
 choose -9; echo "portrait: $(places)"; screenshot mo-portrait
